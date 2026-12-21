@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Orrery Room — an escape room in one observatory</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app" aria-label="The Orrery Room escape room game">
+  <header id="hud">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <div>
+        <h1>The Orrery Room</h1>
+        <p>One observatory. Three locks. Dawn is coming.</p>
+      </div>
+    </div>
+    <div class="hud-stats" role="status" aria-label="Game status">
+      <span title="Elapsed time">⏱ <b id="timer">00:00</b></span>
+      <span title="Score">★ <b id="score">0</b></span>
+      <span title="Brass stars found">✧ <b id="stars">0/8</b></span>
+      <span title="Locks opened">🔓 <b id="locks">0/4</b></span>
+    </div>
+    <nav class="hud-actions" aria-label="Game actions">
+      <button id="btn-objective" type="button">◎ Objective</button>
+      <button id="btn-journal" type="button">✎ Journal <kbd>J</kbd></button>
+      <button id="btn-hint" type="button">? Hint <kbd>H</kbd></button>
+      <button id="btn-sound" type="button" aria-pressed="true">♪ Sound</button>
+      <button id="btn-restart" type="button">↺ Restart</button>
+    </nav>
+  </header>
+
+  <section id="stage" aria-label="The observatory room">
+    <div id="scene" aria-hidden="true"></div>
+    <div id="hotspots"></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <div id="title-screen" class="overlay">
+      <div class="title-card">
+        <p class="eyebrow">A single-room escape · 25+ puzzles, clues &amp; locks</p>
+        <h2>The Orrery Room</h2>
+        <p class="story">
+          Astronomer Elian Voss has locked the observatory door behind you and left
+          only a note: <em>“Everything you need is already in this room — most of it
+          hiding in plain sight. Open my three locks before dawn, and the room is yours.”</em>
+        </p>
+        <ul class="title-features">
+          <li>🔐 Three door locks — a moon key, a 4-digit keypad and a moon-phase dial — plus an iron bolt</li>
+          <li>🔭 A working orrery, telescope, grandfather clock, floor safe and secret bookshelf</li>
+          <li>🎒 Seventeen findable items, twelve journal clues and eight hidden brass stars</li>
+          <li>🖱 Mouse to explore · <kbd>Tab</kbd> + <kbd>Enter</kbd> works too · <kbd>J</kbd> journal · <kbd>H</kbd> hint · <kbd>Esc</kbd> close</li>
+        </ul>
+        <button id="btn-start" type="button" class="big-button">Step into the observatory →</button>
+        <p id="best-time" class="best-time"></p>
+      </div>
+    </div>
+
+    <div id="win-screen" class="overlay hidden">
+      <div class="title-card win-card">
+        <p class="eyebrow">The third lock clicks. Cold dawn air rushes in.</p>
+        <h2>You escaped the Orrery Room! 🌅</h2>
+        <div id="win-stats" class="win-stats"></div>
+        <div id="win-achievements" class="win-achievements"></div>
+        <button id="btn-again" type="button" class="big-button">Play again ↺</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="lower">
+    <div id="message" role="status" aria-live="polite">
+      <span id="message-icon" aria-hidden="true">🕯</span>
+      <p id="message-text">The door clicks shut behind you. Somewhere, a clock that stopped long ago seems to be waiting.</p>
+    </div>
+    <div id="inventory-wrap">
+      <h2>Inventory <span id="selected-label">— click an item, then click where to use it</span></h2>
+      <div id="inventory" role="listbox" aria-label="Inventory"></div>
+    </div>
+  </section>
+
+  <div id="panel-backdrop" class="hidden">
+    <section id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title">
+      <header>
+        <h2 id="panel-title">Panel</h2>
+        <button id="panel-close" type="button" aria-label="Close panel">✕</button>
+      </header>
+      <div id="panel-body"></div>
+    </section>
+  </div>
+</main>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
